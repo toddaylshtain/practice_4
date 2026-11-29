@@ -60,6 +60,53 @@ def create_array_menu(rows, cols, current_matrix):
             print("Некорректный ввод. Введите число от 1 до 3.")
 
 
+def view_array(matrix):
+    if matrix is None:
+        print("Массив ещё не создан! Сначала выполните пункты 1 и 2.")
+        return
+
+    print("\n--- Текущий массив ---")
+    for row in matrix:
+        print(" ".join(f"{val:5d}" for val in row))
+
+
+def func_6(matrix):
+    print("\n[Функция 6] Сумма элементов каждой строки и каждого столбца:")
+    for i, row in enumerate(matrix):
+        print(f"Строка {i}: {sum(row)}")
+
+    cols = len(matrix[0])
+    for j in range(cols):
+        col_sum = sum(matrix[i][j] for i in range(len(matrix)))
+        print(f"Столбец {j}: {col_sum}")
+
+
+def functions_menu(matrix):
+    if matrix is None:
+        print("Массив ещё не создан! Сначала выполните пункты 1 и 2.")
+        return
+
+    while True:
+        print("\n--- Выполнение функций (Вариант 1) ---")
+        print("а. [№6] Вычислить сумму элементов каждого столбца и строки")
+        print("б. [№19] Поменять местами первый и последний столбец")
+        print("в. [№23] Найти сумму элементов на главной диагонали")
+        print("г. [№29] Заменить элементы, меньшие суммы 1-й строки, на эту сумму")
+        print("д. [№31] Сумма положительных элементов в строках без нулей")
+        print("е. Назад")
+
+        choice = input("Выберите пункт (а-е): ").strip().lower()
+
+        if choice in ("а", "a"):
+            func_6(matrix)
+        elif choice in ("б", "в", "г", "д"):
+            print("Функция в разработке.")
+        elif choice in ("е", "e"):
+            break
+        else:
+            print("Некорректный ввод. Введите букву от а до е.")
+
+
 def main():
     rows = None
     cols = None
@@ -81,8 +128,10 @@ def main():
             print(f"Размер массива задан: {rows} строк, {cols} столбцов.")
         elif choice == "2":
             matrix = create_array_menu(rows, cols, matrix)
-        elif choice in ("3", "4"):
-            print("Раздел в разработке")
+        elif choice == "3":
+            view_array(matrix)
+        elif choice == "4":
+            functions_menu(matrix)
         elif choice == "5":
             print("Выход из программы.")
             break
