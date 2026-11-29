@@ -60,6 +60,16 @@ def create_array_menu(rows, cols, current_matrix):
             print("Некорректный ввод. Введите число от 1 до 3.")
 
 
+def view_array(matrix):
+    if matrix is None:
+        print("Массив ещё не создан! Сначала выполните пункты 1 и 2.")
+        return
+
+    print("\n--- Текущий массив ---")
+    for row in matrix:
+        print(" ".join(f"{val:5d}" for val in row))
+
+
 def main():
     rows = None
     cols = None
@@ -81,7 +91,9 @@ def main():
             print(f"Размер массива задан: {rows} строк, {cols} столбцов.")
         elif choice == "2":
             matrix = create_array_menu(rows, cols, matrix)
-        elif choice in ("3", "4"):
+        elif choice == "3":
+            view_array(matrix)
+        elif choice == "4":
             print("Раздел в разработке")
         elif choice == "5":
             print("Выход из программы.")
