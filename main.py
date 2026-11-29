@@ -112,6 +112,19 @@ def func_29(matrix):
     view_array(matrix)
 
 
+def func_31(matrix):
+    print("\n[Функция 31] Сумма положительных элементов в строках без нулей:")
+    total = 0
+    for i, row in enumerate(matrix):
+        if 0 not in row:
+            pos_sum = sum(x for x in row if x > 0)
+            print(f"Строка {i} (без нулей): сумма положительных = {pos_sum}")
+            total += pos_sum
+        else:
+            print(f"Строка {i} содержит 0 — пропускаем.")
+    print(f"Общая сумма: {total}")
+
+
 def functions_menu(matrix):
     if matrix is None:
         print("Массив ещё не создан! Сначала выполните пункты 1 и 2.")
@@ -136,8 +149,8 @@ def functions_menu(matrix):
             func_23(matrix)
         elif choice in ("г", "g"):
             func_29(matrix)
-        elif choice == "д":
-            print("Функция в разработке.")
+        elif choice in ("д", "d"):
+            func_31(matrix)
         elif choice in ("е", "e"):
             break
         else:
