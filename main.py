@@ -92,6 +92,14 @@ def func_19(matrix):
     view_array(matrix)
 
 
+def func_23(matrix):
+    print("\n[Функция 23] Сумма элементов на главной диагонали:")
+    diag_len = min(len(matrix), len(matrix[0]))
+    diag_elements = [matrix[i][i] for i in range(diag_len)]
+    print(f"Элементы главной диагонали: {diag_elements}")
+    print(f"Сумма: {sum(diag_elements)}")
+
+
 def functions_menu(matrix):
     if matrix is None:
         print("Массив ещё не создан! Сначала выполните пункты 1 и 2.")
@@ -112,7 +120,9 @@ def functions_menu(matrix):
             func_6(matrix)
         elif choice in ("б", "b"):
             func_19(matrix)
-        elif choice in ("в", "г", "д"):
+        elif choice in ("в", "v"):
+            func_23(matrix)
+        elif choice in ("г", "д"):
             print("Функция в разработке.")
         elif choice in ("е", "e"):
             break
