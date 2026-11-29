@@ -100,6 +100,18 @@ def func_23(matrix):
     print(f"Сумма: {sum(diag_elements)}")
 
 
+def func_29(matrix):
+    print("\n[Функция 29] Замена элементов, меньших суммы первой строки:")
+    first_row_sum = sum(matrix[0])
+    print(f"Сумма элементов первой строки: {first_row_sum}")
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] < first_row_sum:
+                matrix[i][j] = first_row_sum
+    print("Обновлённый массив:")
+    view_array(matrix)
+
+
 def functions_menu(matrix):
     if matrix is None:
         print("Массив ещё не создан! Сначала выполните пункты 1 и 2.")
@@ -122,7 +134,9 @@ def functions_menu(matrix):
             func_19(matrix)
         elif choice in ("в", "v"):
             func_23(matrix)
-        elif choice in ("г", "д"):
+        elif choice in ("г", "g"):
+            func_29(matrix)
+        elif choice == "д":
             print("Функция в разработке.")
         elif choice in ("е", "e"):
             break
