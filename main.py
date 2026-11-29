@@ -81,6 +81,17 @@ def func_6(matrix):
         print(f"Столбец {j}: {col_sum}")
 
 
+def func_19(matrix):
+    print("\n[Функция 19] Поменять местами первый и последний столбец:")
+    if len(matrix[0]) < 2:
+        print("В массиве всего один столбец — менять нечего.")
+        return
+    for row in matrix:
+        row[0], row[-1] = row[-1], row[0]
+    print("Первый и последний столбцы поменялись местами:")
+    view_array(matrix)
+
+
 def functions_menu(matrix):
     if matrix is None:
         print("Массив ещё не создан! Сначала выполните пункты 1 и 2.")
@@ -99,7 +110,9 @@ def functions_menu(matrix):
 
         if choice in ("а", "a"):
             func_6(matrix)
-        elif choice in ("б", "в", "г", "д"):
+        elif choice in ("б", "b"):
+            func_19(matrix)
+        elif choice in ("в", "г", "д"):
             print("Функция в разработке.")
         elif choice in ("е", "e"):
             break
@@ -141,4 +154,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
